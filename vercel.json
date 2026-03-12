@@ -1,0 +1,5 @@
+{
+  "version": 2,
+  "builds": [{ "src": "api/send-push.js", "use": "@vercel/node" }],
+  "routes": [{ "src": "/api/send-push", "dest": "/api/send-push.js" }]
+}

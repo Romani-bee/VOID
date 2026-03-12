@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#667eea" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>VOID</title>
+    <style>
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; }
+      body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); font-family: sans-serif; }
+      #root { width: 100%; height: 100%; overflow: visible; }
+      #root:empty::after { content: ""; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="load-error" style="display:none;position:fixed;inset:0;background:#fff;z-index:99999;padding:24px;font-family:sans-serif;overflow:auto;">
+      <h2 style="color:#c00;">Ошибка загрузки</h2>
+      <pre id="load-error-msg" style="white-space:pre-wrap;font-size:14px;"></pre>
+      <p style="margin-top:16px;">Проверьте интернет и перезапустите приложение.</p>
+    </div>
+    <script>
+      window.onerror = function(msg, src, line, col, err) {
+        var el = document.getElementById('load-error');
+        var pre = document.getElementById('load-error-msg');
+        if (el && pre) { pre.textContent = (err && err.message) || msg || 'Unknown error'; el.style.display = 'block'; }
+        return false;
+      };
+      window.onunhandledrejection = function(e) {
+        var el = document.getElementById('load-error');
+        var pre = document.getElementById('load-error-msg');
+        var msg = (e && e.reason && (e.reason.message || String(e.reason))) || 'Ошибка загрузки';
+        if (el && pre) { pre.textContent = msg; el.style.display = 'block'; }
+      };
+      setTimeout(function() {
+        var root = document.getElementById('root');
+        if (root && !root.hasChildNodes()) {
+          var el = document.getElementById('load-error');
+          var pre = document.getElementById('load-error-msg');
+          if (el && pre) { pre.textContent = 'Приложение не загрузилось (скрипт не выполнился или нет сети). Перезапустите приложение или пересоберите APK (npm run build, npx cap sync).'; el.style.display = 'block'; }
+        }
+      }, 8000);
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

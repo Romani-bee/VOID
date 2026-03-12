@@ -1,0 +1,50 @@
+{
+  "name": "void",
+  "private": true,
+  "version": "0.0.0",
+  "type": "commonjs",
+  "main": "main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "sync": "npx cap sync",
+    "android": "npx cap open android",
+    "build:android": "npm run build && npx cap sync",
+    "build:apk": "npm run build && npx cap sync && cd android && gradlew.bat assembleDebug",
+    "server": "node server/index.js",
+    "server:dev": "set PORT=8787 && node server/index.js",
+    "exe:dev": "npm run build && electron .",
+    "exe:build": "npm run build && electron-builder",
+    "deploy:push": "npx vercel --prod --yes",
+    "migrate:users": "node scripts/migrate-users-firebase-to-supabase.js"
+  },
+  "dependencies": {
+    "@capacitor/push-notifications": "^6.0.5",
+    "@supabase/supabase-js": "^2.98.0",
+    "capacitor-native-settings": "^8.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "firebase": "^11.0.0",
+    "firebase-admin": "^13.7.0",
+    "multer": "^2.1.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^5.0.11"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.1",
+    "@capacitor/cli": "^6.2.1",
+    "@capacitor/core": "^6.2.1",
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.1",
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.5.3",
+    "vite": "^5.4.1"
+  }
+}

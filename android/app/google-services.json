@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "1054273610226",
+    "project_id": "pypypypy-3d66c",
+    "storage_bucket": "pypypypy-3d66c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1054273610226:android:0900bead02a2ad5b0f4b6b",
+        "android_client_info": {
+          "package_name": "com.visespace.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1054273610226-0818fmdma640ivocsi5kre46tgb4ahv7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDno9HactC8cxww4kj6JMwOhNBVB8XyNWM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1054273610226-0818fmdma640ivocsi5kre46tgb4ahv7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
